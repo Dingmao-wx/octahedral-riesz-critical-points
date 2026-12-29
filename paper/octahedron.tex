@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Critical points of the octahedral Riesz potential}]{hyperref}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\PDF@FinishDoc}{/Author(\@pdfauthor)}{}{}{}
+\makeatother
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\definecolor{ink}{HTML}{153F4C}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Octahedral Riesz potentials}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\newcommand{\pre}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\LARGE\bfseries\color{ink}Critical points of the octahedral Riesz potential\par}
+\vspace{6pt}
+\noindent\rule{\linewidth}{0.6pt}
+
+\begin{abstract}
+Six equal positive sources occupy the vertices of a regular octahedron. For every real inverse-distance exponent $p>1$, their potential has exactly 21 finite critical points off the sources. Each open segment from the center to an edge midpoint or a face center contains one such point. The center is the only remaining one. Strict growth of a secant slope determines the possible directions. A cubic polynomial then controls the number of zeros on each ray. The full classification is verified in Lean~4.
+\end{abstract}
+
+\head{1. Statement and context}
+Let $e_1,e_2,e_3$ be the standard coordinate vectors, $S=\{\pm e_1,\pm e_2,\pm e_3\}$ and
+\[
+ V_p(x)=\sum_{v\in S}\|x-v\|_2^{-p},\qquad x\in\R^3\setminus S.
+\]
+Write $\orb(v)$ for the orbit of $v$ under permutations and independent sign changes of the coordinates. For $k\in\{1,2,3\}$ put $b=p/2+1$, $A_k(u)=1+ku^2$ and
+\begin{equation}\label{rad}
+ G_k(u)=\frac{1-ku}{(A_k(u)-2u)^b}
+ -\frac{1+ku}{(A_k(u)+2u)^b}
+ -\frac{2(3-k)u}{A_k(u)^b}.
+\end{equation}
+The formula applies wherever both squared distances in the first two terms are positive.
+
+\begin{theorem}\label{main}
+For every real $p>1$, the functions $G_2,G_3$ have unique positive zeros $a,d$, respectively. They satisfy $0<a<1/2$ and $0<d<1/3$. The critical set of $V_p$ is the disjoint union
+\[
+ \{0\}\ \sqcup\ \orb(a,a,0)\ \sqcup\ \orb(d,d,d).
+\]
+The orbit sizes are $1,12,8$, giving a total of $21$.
+\end{theorem}
+
+The inequalities locate the noncentral points strictly inside the octahedron. In particular $(a,a,0)$ lies between $0$ and $(1/2,1/2,0)$, and $(d,d,d)$ lies between $0$ and $(1/3,1/3,1/3)$. The numbers $a,d$ are coordinate magnitudes. The two distances to the center are $\sqrt{2}\,a$ and $\sqrt{3}\,d$.
+
+Edelsbrunner, Fillmore and Oliveira \cite[Proposition 3 in the preprint]{efo} proved that the center is a local minimum for $p>1$. The simplex results of Moran and Cordella \cite{mc} require affine independence, which fails here. We use the three antipodal pairs to locate every possible critical direction. Sections 2 and 3 give a self-contained proof. Section 4 explains how existing results on restrictions to lines give another proof of radial uniqueness.
+
+The role of the threshold is visible at the center. The derivative of $G_k$ there is $2(p-1)$, independently of $k$. A positive derivative starts every ray with the same sign. The difficulty is to control what happens farther along the ray, especially when $k=2$ and the two sources perpendicular to it contribute an extra term to \eqref{rad}. Dividing by a suitable positive function turns this term into a constant.
+
+\newpage
+\head{2. From three coordinates to one}
+At a fixed point $x\notin S$ put $A=1+\|x\|_2^2$ and define
+\[
+ D(t)=(A-2t)^{-b}-(A+2t)^{-b},\qquad
+ W=\sum_{v\in S}\|x-v\|_2^{-2b}.
+\]
+The two squared distances associated with axis $i$ are $A\mp 2x_i$, so $2|x_i|<A$. Differentiation gives
+\begin{equation}\label{field}
+ p^{-1}\partial_i V_p(x)=D(x_i)-x_i W .
+\end{equation}
+In particular the center is critical. Holding $A$ fixed, we have $D(0)=0$ and
+\[
+ D''(t)=4b(b+1)\big[(A-2t)^{-b-2}-(A+2t)^{-b-2}\big]>0
+ \quad(0<t<A/2).
+\]
+Thus $D(t)/t$ increases strictly for positive $t$ in this interval. Since $D$ is odd, at a critical point every nonzero coordinate must satisfy $D(|x_i|)/|x_i|=W$. All such coordinates have a common magnitude $u$.
+
+After a signed permutation, exactly $k$ coordinates equal $u>0$ and the rest vanish. The inactive components in \eqref{field} vanish automatically. Each active component on its right is $G_k(u)$, because
+\[
+ W=k\big[(A_k(u)-2u)^{-b}+(A_k(u)+2u)^{-b}\big]+2(3-k)A_k(u)^{-b}.
+\]
+Conversely, every admissible positive zero gives a critical point on each ray of this type.
+
+\paragraph{The axes.}
+Equation \eqref{rad} gives $G_k(u)<0$ for $ku\ge1$ in its domain. For $k=1$ and $0<u<1$ the difference of the first two terms equals
+\[
+ (1-u)^{-p-1}-(1+u)^{-p-1}>2(p+1)u.
+\]
+Indeed this difference vanishes at zero, has derivative $2(p+1)$ there and has positive second derivative on $(0,1)$. The subtracted term $4u(1+u^2)^{-b}$ is smaller than $4u$, which excludes an axial zero.
+
+\paragraph{Two or three active coordinates.}
+For $k=2,3$ the entire line avoids the sources. We have $G_k(0)=0$, $G_k'(0)=4b-6=2(p-1)>0$ and $G_k(1/k)<0$. Thus a zero exists in $(0,1/k)$. We will use the following observation to prove uniqueness.
+
+\begin{lemma}\label{cross}
+Suppose $H$ is differentiable on $(0,1)$ and takes positive values arbitrarily close to $0$ from the right. Let $R$ be continuous on $[0,1]$, differentiable inside, with $R(0)=1$. If $H'=w(1-R)$ and $R'=v q$, where $w>0$, $v\ge0$ and $q$ is strictly increasing, then $H$ has at most one zero in $(0,1)$.
+\end{lemma}
+\begin{proof}
+Given two zeros $s<t$, take $z\in(0,s)$ with $H(z)>0$. The mean value theorem gives $x\in(z,s)$ with $H'(x)<0$ and $y\in(s,t)$ with $H'(y)=0$. Thus $R(x)>1=R(y)$. Applying the same theorem to $R$ on $[0,x]$ and $[x,y]$ gives a positive derivative followed by a negative one. This is impossible for $v q$.
+\end{proof}
+
+\newpage
+\head{3. A polynomial test for radial uniqueness}
+Fix $k=2$ or $3$ and set $y=ku$. On $0\le y\le 1$ use the abbreviations
+\[
+ A=k+y^2,\quad M=A-2y,\quad P=A+2y,\quad
+ L=(M/A)^{-b},\quad B=(P/A)^{-b}.
+\]
+Here $A=kA_k(u)$, and $M=(1-y)^2+k-1>0$. Normalize \eqref{rad} by putting
+\[
+ F(y)=A_k(u)^bG_k(u)=(1-y)L-(1+y)B-\frac{2(3-k)}{k}y,\qquad
+ H(y)=\frac{F(y)}y\quad(y>0).
+\]
+Then $F(0)=0$ and $F'(0)=(4b-6)/k>0$, so $H$ is positive near zero. The last term of $F$ contributes only a constant to $H$. Define
+\[
+ C=2by(k-y^2),\quad U=AM-C(1-y),\quad V=AP+C(1+y).
+\]
+We have $V>0$ throughout $[0,1]$. From $L'/L=2b(k-y^2)/(AM)$ and
+$B'/B=-2b(k-y^2)/(AP)$ we obtain
+\begin{equation}\label{hd}
+ H'=\frac{BV}{y^2 AP}(1-R),\qquad
+ R=\left(\frac{P}{M}\right)^{b+1}\frac{U}{V}.
+\end{equation}
+In particular $R(0)=1$. Differentiating this quotient without dividing by $U$ gives
+\begin{equation}\label{rd}
+ R'=\left(\frac{P}{M}\right)^{b+1}
+ \frac{8by^2(k-y^2)}{MPV^2}\,Q(y^2),
+\end{equation}
+where the polynomial $Q$ is
+\begin{align*}
+ Q(t)={}&-2b^2(k-t)^2(1-t)\\
+ &+b\big[3k^3-6k^2+5k^2t+(6-7k)t^2-t^3\big]\\
+ &+6k^3-4k^2+(12k^2-16k)t+(6k-4)t^2.
+\end{align*}
+For clarity, $P'M-PM'=4(k-y^2)$, and the polynomial identity used in \eqref{rd} is
+\[
+ (U'V-UV')MP+4(k-y^2)(b+1)UV=8by^2(k-y^2)Q(y^2).
+\]
+It follows by expanding with $A'=2y$ and $C'=2b(k-3y^2)$.
+
+Each of the three lines in the expression for $Q$ increases strictly on $(0,1)$. For the first, both positive factors $(k-t)^2$ and $1-t$ decrease. In the second, the derivative of the bracket is
+\[
+ 5k^2-2(7k-6)t-3t^2>5k^2-14k+9\ge1.
+\]
+The last line has strictly positive linear and quadratic coefficients. Hence $q(y)=Q(y^2)$ increases strictly. All prefactors in \eqref{hd} and \eqref{rd} are positive for $0<y<1$. Lemma~\ref{cross} now gives uniqueness.
+
+There are three choices for the zero coordinate when $k=2$ and four choices for the signs. When $k=3$ there are eight sign choices. These two orbits and the origin exhaust the critical set, proving Theorem~\ref{main}.\hfill$\square$
+
+\newpage
+\head{4. A second argument using line restrictions}
+For comparison, consider the restriction to a line through the origin in one of the directions found in Section 2. Use the signed arclength $r=\sqrt{k}\,u$. A source with projection $\alpha$ and perpendicular distance $\beta$ contributes
+$((r-\alpha)^2+\beta^2)^{-p/2}$. Equal pairs $(\alpha,\beta)$ may be combined by adding their coefficients.
+
+\begin{center}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Direction & Projection & Distance & Combined weight\\
+\midrule
+$k=2,3$ & $\pm1/\sqrt{k}$ & $\sqrt{1-1/k}$ & $k$ at each projection\\
+$k=2$ only & $0$ & $1$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The restriction has derivative $p\sqrt{k}\,G_k(u)$. With $N$ different pairs, the bound for distinct critical points is $2N-1$ \cite{duan,oliveira}. All distances in the table are positive, so Duan's result also counts analytic multiplicities \cite{duan}. The origin contributes one simple zero. Nonzero roots come in opposite pairs with equal multiplicities. Hence the sum of multiplicities on the positive half-line is at most $N-1$, which equals two for $k=2$ and one for $k=3$. The change of sign established in Section 2 makes this sum odd. It must therefore be one for each direction.
+
+\head{5. Formal verification}
+The Lean theorem \texttt{Octa.classification} quantifies over real $p>1$. It identifies the critical set, characterizes both radii through their coordinate magnitudes and proves the three cardinality assertions. The potential uses the square root of the sum of squared coordinate differences. A point must differ from each of the six sources and have zero Fr\'echet derivative. The proof follows Sections 2 and 3 and does not require the line theorems.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Lean declarations in namespace \texttt{Octa}\\
+\midrule
+Distance model and gradient & \texttt{mem\_equilibria}, \texttt{critical\_iff}\\
+Directions and axes & \texttt{secant}, \texttt{get\_pattern}, \texttt{axis}\\
+Lemma~\ref{cross} and formulas \eqref{hd}, \eqref{rd} & \texttt{one\_crossing}, \texttt{shapeD}, \texttt{ratioD}\\
+Polynomial and radial roots & \texttt{certificate}, \texttt{qmono}, \texttt{rad\_root}\\
+Symmetry and cardinality & \texttt{edge\_orbit}, \texttt{face\_orbit}, \texttt{total\_card}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begingroup
+\small
+\begin{thebibliography}{4}\setlength{\itemsep}{2pt}
+\bibitem{duan} X. Duan, \emph{Critical points of line restrictions of signed point-charge potentials}, \pre{2608.28376} (2026).
+\bibitem{efo} H. Edelsbrunner, C. Fillmore and G. Oliveira, \emph{Counting equilibria of the electrostatic potential}, Proc. Lond. Math. Soc. \textbf{132} (2026), \href{https://doi.org/10.1112/plms.70163}{e70163}. Preprint \pre{2501.05315}.
+\bibitem{mc} S. Moran and F. Cordella, \emph{A sharp four-equilibrium bound for three positive Riesz charges and uniqueness of the minimum on a simplex}, \pre{2612.22234} (2026).
+\bibitem{oliveira} G. Oliveira, \emph{Critical points of point charge potentials along lines}, \pre{2609.00336} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
+
