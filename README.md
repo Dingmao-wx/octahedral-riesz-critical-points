@@ -1,34 +1,42 @@
-# Critical points of the octahedral Riesz potential
+# Riesz equilibria of the regular cross-polytope
 
-For six equal sources at the signed coordinate vectors in three dimensions, every real exponent **p > 1** gives exactly **21** finite critical points away from the sources.
+Place one unit source at each of the 2d signed coordinate vectors of Euclidean d-space. For every integer **d ≥ 2** and real **p > d − 2**, the sum of inverse p-th powers of the distances has exactly **3ᵈ − 2d** finite critical points away from the sources. Every one is nondegenerate.
 
-| Representative | Orbit size | Position |
-| --- | ---: | --- |
-| (0, 0, 0) | 1 | Center |
-| (a, a, 0) | 12 | 0 < a < 1/2 |
-| (d, d, d) | 8 | 0 < d < 1/3 |
+| Support size | Critical points | Morse index |
+| --- | --- | --- |
+| 0 | The origin | 0 |
+| 1 | None | — |
+| k from 2 to d | One per signed support, 2ᵏ times the binomial coefficient (d choose k) | d − k + 1 |
 
-The group consists of all signed coordinate permutations. The two positive coordinates are characterized by unique scalar roots in the [paper](paper/octahedron.pdf). The [LaTeX source](paper/octahedron.tex) is self-contained.
+A signed support is a choice of k coordinates and their signs. The common absolute value of the nonzero coordinates lies strictly between 0 and 1/k. For p > 0 a full-support critical point exists **if and only if** p > d − 2. The other support sizes below the threshold are outside the scope of this classification.
 
-## Formal theorem
+## Paper and proof
 
-[Octa.classification](lean/Octahedron.lean) proves the set equality, both radial uniqueness statements, both noncentral orbit sizes and the total cardinality. [Model.lean](lean/Model.lean) defines the original potential as a sum of inverse powers of Euclidean distances, excludes the six sources and requires a zero Fréchet derivative. The proof uses a polynomial identity and real-variable calculus. The supplementary discussion of line bounds in the paper is independent of the formal proof.
+- [Revised paper](paper/cross-polytope.pdf) and [LaTeX source](paper/cross-polytope.tex)
+- [Main theorem and threshold](lean/CrossPolytope.lean) in Lean 4
+- [Potential and source exclusion](lean/CrossModel.lean), [signed supports](lean/CrossWords.lean), [counting](lean/CrossCount.lean) and [definition of the Morse index](lean/CrossSignature.lean)
+- [Verification record](AUDIT.md)
 
-## Reproduction
+The new argument establishes a strictly negative radial derivative at each positive root. This gives the radial sign in the Hessian calculation. The proof is independent of the line restriction theorems discussed in the paper.
 
-Use Lean 4.19.0 with Lake and the pinned mathlib revision in `lean/lake-manifest.json`. With elan available, run from the repository root
+For d = 3 there are one minimum, twelve points of index two and eight of index one. The [earlier paper](paper/octahedron.pdf) and [original theorem](lean/Octahedron.lean) are retained for comparison. The general proof reuses the scalar calculus of the first version.
+
+## Reproduce
+
+Use elan with the supplied toolchain and dependency lock. From the repository root run
 
 ```sh
 cd lean
 lake exe cache get
 lake build
+lake env lean CrossPolytope.lean
 lake env lean Octahedron.lean
 ```
 
-The final command prints the axiom dependencies. See [the audit](AUDIT.md) for the clean check and the module order. To build the paper, run the following from the repository root
+The last two commands print the axiom dependencies of the general results and the original theorem. To typeset the revised paper from the repository root run
 
 ```sh
 cd paper
-pdflatex -halt-on-error octahedron.tex
-pdflatex -halt-on-error octahedron.tex
+pdflatex -halt-on-error cross-polytope.tex
+pdflatex -halt-on-error cross-polytope.tex
 ```

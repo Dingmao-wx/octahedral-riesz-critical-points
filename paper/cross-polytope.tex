@@ -1,0 +1,331 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Riesz equilibria of the regular cross-polytope}]{hyperref}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\PDF@FinishDoc}{/Author(\@pdfauthor)}{}{}{}
+\makeatother
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\definecolor{ink}{HTML}{153F4C}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Riesz equilibria of the regular cross-polytope}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\newcommand{\pre}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\LARGE\bfseries\color{ink}Riesz equilibria of the regular cross-polytope\par}
+\vspace{6pt}
+\noindent\rule{\linewidth}{0.6pt}
+
+\begin{abstract}
+Place equal positive sources at the $2d$ signed coordinate vectors of $\R^d$.
+For every $d\ge2$ and every inverse-distance exponent $p>d-2$, we find
+exactly $3^d-2d$ critical points away from the sources. All are nondegenerate.
+The center is a minimum. Every other point has $k\ge2$ nonzero coordinates
+of equal magnitude and Morse index $d-k+1$. The threshold is sharp for
+the existence of points with full support. The proof uses a scalar derivative
+test independent of the ambient dimension at fixed support size and exponent.
+The classification, indices and threshold are verified in Lean~4.
+\end{abstract}
+
+\head{1. The classification}
+Let $d\ge2$, $S_d=\{\pm e_i:1\le i\le d\}$ and
+\[
+ V_p(x)=\sum_{v\in S_d}\|x-v\|_2^{-p},\qquad x\in\R^d\setminus S_d.
+\]
+Write $k(x)=\#\{i:x_i\ne0\}$. A signed support is a vector
+$\sigma\in\{0,\pm1\}^d$. Its weight is $k(\sigma)$. The symmetry group
+consists of all signed coordinate permutations. We use the number of negative
+Hessian eigenvalues, counted with multiplicity, as the Morse index.
+
+\begin{theorem}\label{main}
+Let $p>d-2$. There are unique $u_2,\ldots,u_d$ with $0<u_k<1/k$
+such that the critical set is
+\[
+ \{0\}\ \sqcup\ \bigsqcup_{k=2}^d
+ \{u_k\sigma:\sigma\in\{0,\pm1\}^d,\ k(\sigma)=k\}.
+\]
+Each layer is a single orbit of size $2^k\binom dk$. All critical points
+are nondegenerate. The center has index zero and the layer of weight $k$
+has index $d-k+1$. In particular the total count is $3^d-2d$.
+\end{theorem}
+
+For a signed support of weight $k\ge2$, the point $\sigma/k$ is the barycenter
+of the face spanned by its $k$ signed vertices. The critical point lies on
+the open segment from the origin to this barycenter. Its distance from the
+origin is $\sqrt{k}\,u_k$. No coordinate axis contains a noncentral equilibrium.
+
+\begin{corollary}[The octahedron]\label{oct}
+For $d=3$ and $p>1$, the center, the twelve edge directions and the eight
+face directions give respectively one minimum, twelve points of index two
+and eight of index one. These are all $21$ critical points.
+\end{corollary}
+
+\begin{theorem}\label{sharp}
+For $p>0$, a critical point with all coordinates nonzero exists if and only
+if $p>d-2$. At $p=d-2$ the Hessian at the origin vanishes.
+\end{theorem}
+
+When $d=2$ the first theorem covers every positive exponent. At $p=0$ the
+potential is constant. For $d\ge3$ we do not classify
+all smaller supports for $0<p\le d-2$.
+
+
+\newpage
+\head{2. Localization and the scalar equation}
+Throughout this section let $p>0$, $b=p/2+1$. For fixed $x$ put
+\[
+ A=1+\|x\|_2^2,\quad D_A(t)=(A-2t)^{-b}-(A+2t)^{-b},\quad
+ W(x)=\sum_{v\in S_d}\|x-v\|_2^{-2b}.
+\]
+The squared distances to $\pm e_i$ are $A\mp2x_i$. Hence $x$ is off
+the sources precisely when $2|x_i|<A$ for every $i$. Differentiating the
+potential gives
+\begin{equation}\label{field}
+ p^{-1}\partial_i V_p(x)=D_A(x_i)-x_i W(x).
+\end{equation}
+Holding $A$ fixed to compare the components, we find
+\[
+ D_A''(t)=4b(b+1)\big[(A-2t)^{-b-2}-(A+2t)^{-b-2}\big]>0
+ \quad(0<t<A/2).
+\]
+Since $D_A$ is odd, strict convexity on the positive half implies that
+$D_A(t)/t$ increases strictly there. Each nonzero coordinate at a critical
+point satisfies $D_A(|x_i|)/|x_i|=W(x)$. Thus every noncentral critical point
+is $u\sigma$ with $u>0$ and a signed support of weight $k\ge1$.
+
+Let $A_k(u)=1+ku^2$. Pairing the sources in \eqref{field} now gives
+$\nabla V_p(u\sigma)=pG_k(u)\sigma$, where
+\begin{equation}\label{rad}
+ G_k(u)=\frac{1-ku}{(A_k(u)-2u)^b}
+ -\frac{1+ku}{(A_k(u)+2u)^b}
+ -\frac{2(d-k)u}{A_k(u)^b}.
+\end{equation}
+This vector identity also proves the converse. Every positive zero in the
+domain gives a critical point on every ray of that weight. For $ku\ge1$,
+\eqref{rad} is strictly negative wherever defined.
+
+\paragraph{The axial case.}
+Assume from now on that $p>d-2$. For $k=1$ and $0<u<1$ the first two terms
+in \eqref{rad} sum to
+\[
+ (1-u)^{-p-1}-(1+u)^{-p-1}>2(p+1)u>2(d-1)u.
+\]
+The first inequality follows from strict convexity of the difference for
+$0<u<1$ and its tangent at zero. This exceeds the term subtracted in
+\eqref{rad}, so there are no axial roots.
+
+\paragraph{Existence and the sign at a root.}
+For $k\ge2$ the line avoids the sources. We have $G_k(0)=0$,
+$G_k'(0)=4b-2d>0$ and $G_k(1/k)<0$. There is a positive zero. We will
+show that every such zero has negative derivative, using the next lemma.
+
+\begin{lemma}\label{cross}
+Let $H,R$ be differentiable on $(0,1)$ with $H>0$ near zero and $R$
+continuous at $0$ with $R(0)=1$. Suppose $H'=w(1-R)$ and $R'=v q$,
+where $w,v>0$ and $q$ increases strictly. If $H(s)=0$, then $H'(y)<0$
+for $s\le y<1$. In particular the zero is unique.
+\end{lemma}
+\begin{proof}
+Choose $0<z<s$ with $H(z)>0$. The mean value theorem gives $x\in(z,s)$
+with $H'(x)<0$, hence $R(x)>1$. Applying it again on $[0,x]$ gives
+$r<x$ with $R'(r)>0$. Then $q(r)>0$, so $R$ increases strictly from $r$
+onwards. For $y\ge s$ we have $R(y)>1$, as required.
+\end{proof}
+
+\newpage
+\head{3. A polynomial test for radial uniqueness}
+Fix $2\le k\le d$ and set $y=ku$. On $0\le y\le 1$ use the abbreviations
+\[
+ A=k+y^2,\quad M=A-2y,\quad P=A+2y,\quad
+ L=(M/A)^{-b},\quad B=(P/A)^{-b}.
+\]
+Here $A=kA_k(u)$, and $M=(1-y)^2+k-1>0$. Normalize \eqref{rad} by putting
+\[
+ F(y)=A_k(u)^bG_k(u)=(1-y)L-(1+y)B-\frac{2(d-k)}{k}y,\qquad
+ H(y)=\frac{F(y)}y\quad(y>0).
+\]
+Then $F(0)=0$ and $F'(0)=(4b-2d)/k>0$, so $H$ is positive near zero. At fixed $k,b$ the only dependence of $H$ on $d$ is additive. Define
+\[
+ C=2by(k-y^2),\quad U=AM-C(1-y),\quad V=AP+C(1+y).
+\]
+We have $V>0$ throughout $[0,1]$. From $L'/L=2b(k-y^2)/(AM)$ and
+$B'/B=-2b(k-y^2)/(AP)$ we obtain
+\begin{equation}\label{hd}
+ H'=\frac{BV}{y^2 AP}(1-R),\qquad
+ R=\left(\frac{P}{M}\right)^{b+1}\frac{U}{V}.
+\end{equation}
+In particular $R(0)=1$. Differentiating this quotient without dividing by $U$ gives
+\begin{equation}\label{rd}
+ R'=\left(\frac{P}{M}\right)^{b+1}
+ \frac{8by^2(k-y^2)}{MPV^2}\,Q(y^2),
+\end{equation}
+where the polynomial $Q$ is
+\begin{align*}
+ Q(t)={}&-2b^2(k-t)^2(1-t)\\
+ &+b\big[3k^3-6k^2+5k^2t+(6-7k)t^2-t^3\big]\\
+ &+6k^3-4k^2+(12k^2-16k)t+(6k-4)t^2.
+\end{align*}
+For clarity, $P'M-PM'=4(k-y^2)$, and the polynomial identity used in \eqref{rd} is
+\[
+ (U'V-UV')MP+4(k-y^2)(b+1)UV=8by^2(k-y^2)Q(y^2).
+\]
+It follows by expanding with $A'=2y$ and $C'=2b(k-3y^2)$.
+
+Each of the three lines in the expression for $Q$ increases strictly on $(0,1)$. For the first, both positive factors $(k-t)^2$ and $1-t$ decrease. In the second, the derivative of the bracket is
+\[
+ 5k^2-2(7k-6)t-3t^2>5k^2-14k+9\ge1.
+\]
+The last line has strictly positive linear and quadratic coefficients. Hence $q(y)=Q(y^2)$ increases strictly. All prefactors in \eqref{hd} and \eqref{rd} are positive for $0<y<1$. Lemma~\ref{cross} gives a unique zero $s$ with $H'(s)<0$. At $u_k=s/k$,
+\[
+ G_k'(u_k)=A_k(u_k)^{-b}\,k s H'(s)<0.
+\]
+This strict sign will give the radial Hessian eigenvalue.
+
+To count the points, choose the $k$ active coordinates and assign each a
+sign. Permutations and sign changes act transitively on the resulting
+$2^k\binom dk$ points. Of the $3^d$ signed supports, only the $2d$ words
+of weight one are excluded, since the zero word accounts for the center.
+
+
+\newpage
+\head{4. Hessian splitting and the threshold}
+At the origin $D_A'(0)=4b$ and $W(0)=2d$. Equation \eqref{field} gives
+\[
+ \nabla^2 V_p(0)=p(4b-2d)I=2p(p+2-d)I .
+\]
+This matrix is positive definite when $p>d-2$ and zero at the threshold.
+
+Let $x=u\sigma$ be a noncentral critical point above the threshold. Write
+$u=u_k$, $I=\operatorname{supp}\sigma$, $A=1+ku^2$ and $W=W(x)$.
+Differentiating the identity $\nabla V_p(u\sigma)=pG_k(u)\sigma$ along
+the ray yields the radial eigenvalue $pG_k'(u)<0$.
+
+Next take $h\perp\sigma$. In this direction $\dd A[h]=2x\cdot h=0$.
+To see how the common factor in \eqref{field} varies, write
+\[
+ W(x)=\sum_i T_A(x_i),\qquad T_A(t)=(A-2t)^{-b}+(A+2t)^{-b}.
+\]
+The function $T_A$ is even, so $T_A'(x_i)=\sigma_i T_A'(u)$, including at
+inactive coordinates. Hence
+\[
+ \dd W[h]=\sum_i T_A'(x_i)h_i=T_A'(u)\,\sigma\cdot h=0.
+\]
+Only the individual coordinate terms contribute when we differentiate
+\eqref{field} along $h$. We obtain
+\[
+ p^{-1}(\nabla^2 V_p(x)h)_i=(D_A'(x_i)-W)h_i .
+\]
+Strict convexity from Section 2 yields
+$D_A'(0)<D_A(u)/u=W<D_A'(u)$. Since $D_A'$ is even, the complete
+orthogonal splitting is as follows.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Subspace & Dimension & Eigenvalue divided by $p$ & Sign\\
+\midrule
+$\R\sigma$ & $1$ & $G_k'(u)$ & $-$\\
+$\{h:\operatorname{supp}h\subseteq I,\ h\perp\sigma\}$ & $k-1$ & $D_A'(u)-W$ & $+$\\
+$\{h:h_i=0\text{ for }i\in I\}$ & $d-k$ & $D_A'(0)-W$ & $-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The middle space consists of directions within the active coordinates
+that are orthogonal to the radius. The last space vanishes for full
+support. The dimensions sum to $d$, so there is no kernel. The negative
+dimension is $1+d-k$. This proves Theorem~\ref{main}.\hfill$\square$
+
+\paragraph{Necessity of the threshold.}
+For $0<p\le d-2$ we have $2b\le d$. Take $k=d$ and use the notation
+of Section 3. Since the last term in $F$ vanishes, its sign for $0<y<1$
+is that of $J(y)-1$, where
+\[
+ J(y)=\frac{1-y}{1+y}\left(\frac{P}{M}\right)^b,\qquad
+ \frac{J'(y)}{J(y)}
+ =-\frac{2}{1-y^2}+\frac{4b(d-y^2)}{MP}.
+\]
+Now $MP=d^2+(2d-4)y^2+y^4\ge d^2$ and
+$2b(d-y^2)(1-y^2)<d^2$. Thus $J$ decreases strictly from $J(0)=1$.
+There is no full-support zero in this interval or, by \eqref{rad}, beyond it.
+Theorem~\ref{main} supplies the converse. For $p=0$ the potential equals $2d$
+off the sources. This completes Theorem~\ref{sharp}.\hfill$\square$
+
+
+\newpage
+\head{5. Relation to earlier results}
+Bilogliadov \cite[Example 3.3]{bil} counted five critical points for the
+square at $p=1$. Edelsbrunner, Fillmore and Oliveira \cite[Proposition 3
+in the preprint]{efo} proved local minimality at the octahedral center for
+$p>1$. An earlier version of this work classified the three-dimensional
+critical set. The present argument treats every dimension, establishes
+simplicity of the radial roots and gives the full Hessian signature.
+
+Gabrielov, Novikov and Shapiro \cite[Theorem 1.6]{gns} relate equilibria and
+indices to effective Voronoi cells for generic configurations at sufficiently
+large powers. The center here has $2d>d+1$ nearest sites. Theorem~\ref{main}
+handles this degeneracy of the Voronoi diagram and specifies an exact
+exponent range.
+
+\paragraph{What a line bound supplies.}
+For a direction of weight $k\ge2$, use arclength $r=\sqrt{k}\,u$.
+The $2k$ active sources have projections $\pm1/\sqrt{k}$ and height
+$\sqrt{1-1/k}$. Inactive sources, if present, have projection zero and height
+one. Combining identical profiles gives $N=2$ for $k=d$ and $N=3$ otherwise.
+The restriction has derivative $p\sqrt{k}\,G_k(u)$. The distinct-root bound is
+$2N-1$ \cite{duan,oliveira}. Since all heights are positive, Duan's theorem
+also counts multiplicities. For $p>d-2$ the zero at the center is simple.
+By oddness the total positive multiplicity is at most $N-1\le2$.
+The sign change forces it to be odd, hence one. This replaces Section 3
+but still requires the direction argument and the transverse Hessian analysis.
+
+\head{6. Machine verification}
+The Lean model uses real functions on $\mathrm{Fin}\,d$ and writes each
+distance as the square root of a sum of squares. It excludes all $2d$
+sources before imposing a zero Fr\'echet derivative. The Morse index is
+the maximal dimension of a negative definite subspace. The proof establishes
+both attainment and maximality, and checks injectivity of the Hessian separately.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Lean declarations in namespace \texttt{Cross}\\
+\midrule
+Potential and gradient & \texttt{mem\_equilibria}, \texttt{gradient}\\
+Radial uniqueness and sign & \texttt{rad\_root}, \texttt{negative\_slope}\\
+Rays, orbits and counts & \texttt{ray\_iff}, \texttt{layer\_orbit}, \texttt{layer\_card}, \texttt{total}\\
+Hessian and index & \texttt{hessian\_spec}, \texttt{center\_morse}, \texttt{noncentral\_morse}\\
+Theorem~\ref{main} and Corollary~\ref{oct} & \texttt{classification}, \texttt{octahedron}\\
+Theorem~\ref{sharp} and $p=0$ & \texttt{sharp}, \texttt{hessian\_at\_threshold}, \texttt{zero\_power}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begingroup
+\small
+\begin{thebibliography}{5}\setlength{\itemsep}{1pt}
+\bibitem{bil} M. Bilogliadov, \emph{Equilibria of the field generated by point charges}, \pre{1404.7198}.
+\bibitem{duan} X. Duan, \emph{Critical points of line restrictions of signed point-charge potentials}, \pre{2608.28376}.
+\bibitem{efo} H. Edelsbrunner, C. Fillmore and G. Oliveira, \emph{Counting equilibria of the electrostatic potential}, Proc. Lond. Math. Soc. \textbf{132} (2026), \href{https://doi.org/10.1112/plms.70163}{e70163}. Preprint \pre{2501.05315}.
+\bibitem{gns} A. Gabrielov, D. Novikov and B. Shapiro, \emph{Mystery of point charges}, \pre{math-ph/0409009}.
+\bibitem{oliveira} G. Oliveira, \emph{Critical points of point charge potentials along lines}, \pre{2609.00336}.
+\end{thebibliography}
+\endgroup
+\end{document}
+
